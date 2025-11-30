@@ -2,7 +2,7 @@
 
 This simple tool automatically translates any Japanese text copied into the system clipboard, and optionally displays the results as a notification.
 
-Read about my whole workflow including OCR here: <https://otherdemons.com/japanese-clipboard-translation/>
+Read about my whole workflow including OCR here: <https://otherdemons.com/jp-clip/>
 
 ## Usage
 
