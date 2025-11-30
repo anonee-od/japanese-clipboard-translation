@@ -9,6 +9,7 @@ import re
 import shutil
 import subprocess
 import sqlite3
+import sys
 from typing import List, Tuple
 
 JAP_REGEX = re.compile(r'[\u3040-\u30FF\u4E00-\u9FFF]') # Hiragana, katakana, and kanji.
@@ -58,7 +59,7 @@ def process_clipboard_line(db: sqlite3.Connection, notify: int, line: str):
     printed = set()
     s = []
     for i, t in enumerate(tokens):
-        s.append(f"=== {i+1}: {t}")
+        s.append(f"{i+1}: {t}")
         if t in printed: continue
         rows = lookup(db, t)
         if not rows: rows = lookup_like(db, t)
@@ -70,7 +71,7 @@ def process_clipboard_line(db: sqlite3.Connection, notify: int, line: str):
             s.append(f"  {tok} [{reading}] — {gloss}")
         printed.add(t)
     if not printed:
-        s += "[no results]"
+        s.append("[no results]")
 
     lines_str = "\n".join(s)
     fugashi_text = "" if has_fugashi else "(no fugashi)\n"
@@ -92,7 +93,6 @@ def main():
 
     db = sqlite3.connect(args.db)
     try:
-        import sys
         for line in sys.stdin:
             process_clipboard_line(db, args.notify, line)
     except KeyboardInterrupt:
